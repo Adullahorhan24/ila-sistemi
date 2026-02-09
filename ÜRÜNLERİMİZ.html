@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/676eaf438a.js" crossorigin="anonymous"></script>
+
+    <!-- JQuery & Bootstrap -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+    <!-- DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+
+    <!--echart link-->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <!--gafik1-->
+    <style>
+  .grafik-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 40px;
+    margin-left: 200px; /* Sidebar genişliği kadar boşluk bırak */
+    padding: 20px;
+    flex-wrap: wrap; /* Ekran daralınca alta geçsin */
+  }
+
+  .chart-container {
+    width: 600%;
+    max-width: 600px;
+    height: 600px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+</style>
+
+
+    <style>
+        /* Logo bar */
+        .top-navbar {
+            height: 60px;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            padding-left: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .top-navbar img {
+            height: 40px;
+            display: block;
+        }
+
+        /* Başlık logo yanında */
+        .top-navbar .site-title {
+            color: #333;
+            font-weight: 700;
+            font-size: 24px;
+            margin-left: 15px;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            padding-top: 60px; /* Add padding for the fixed navbar */
+        }
+
+        .main_section2 {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 200px;
+            background-color: #343a40;
+            color: #fff;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar a {
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+
+        .content-area {
+            margin-left: 200px;
+            padding: 30px;
+            flex: 1;
+            color: red;
+            font-weight: bold;
+            
+        }
+
+        /* DataTable özelleştirmeleri */
+        .dataTables_wrapper {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .dataTables_filter input {
+            border: 2px solid #ddd !important;
+            border-radius: 5px !important;
+            padding: 5px 10px !important;
+            margin-left: 10px !important;
+        }
+
+        .dataTables_length select {
+            border: 2px solid #ddd !important;
+            border-radius: 5px !important;
+            padding: 5px !important;
+            margin: 0 5px !important;
+        }
+
+        table.dataTable thead th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #2c3e50;
+            border-bottom: 2px solid #ddd !important;
+        }
+
+        table.dataTable tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .dataTables_info, .dataTables_paginate {
+            margin-top: 15px !important;
+        }
+
+        .paginate_button {
+            padding: 5px 10px !important;
+            margin: 0 2px !important;
+            border-radius: 3px !important;
+        }
+
+        .paginate_button.current {
+            background: #007bff !important;
+            color: white !important;
+            border: none !important;
+        }
+    </style>
+    
+    <title>İlaçBilgiNet</title>
+</head>
+
+<body>
+    <!-- Logo bar -->
+    <div class="top-navbar">
+        <a href="anasayfa.html">
+            <img src="./img/images.png" alt="Logo" />
+        </a>
+        <div class="site-title">İlaçBilgiNet - Güvenilir Sağlık Haberleri</div>
+    </div>
+
+    <div class="main_section2">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <a href="anasayfa.html"><i class="fas fa-home me-2"></i> Anasayfa</a>
+            <a href="login.html"><i class="fas fa-user me-2"></i> Giriş/Kayıt</a>
+            <a href="KULLANIM_KILAVUZU.HTML"><i class="fas fa-book me-2"></i> Kullanım Kılavuzu</a>
+            <a href="ÜRÜNLERİMİZ.html"><i class="fas fa-box me-2"></i> Ürünlerimiz</a>
+            <a href="login.html" class="logout-button">
+                <i class="fas fa-sign-out-alt me-2"></i> Çıkış Yap
+            </a>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <h1 class="text-center mb-4" style="font-weight: bold; color: #2c3e50;">İLAÇ BİLGİ TABLOSU</h1>
+            <div class="table-responsive">
+                <table id="table1" class="table table-bordered table-striped table-hover">
+                    <thead>
+                        <tr class="bg-light">
+                            <th>İlaç Adı</th>
+                            <th>Türü</th>
+                            <th>Doz</th>
+                            <th>Etkili Bölge</th>
+                            <th>İçerik Türü</th>
+                            <th>Fiyat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                            <tr>
+                                <td>PAROL</td>
+                                <td>Ağrı Kesici</td>
+                                <td>500mg</td>
+                                <td>Baş Ağrısı</td>
+                                <td>Parasetamol</td>
+                                <td>80₺</td>
+                                </tr>
+                            <tr>
+                                <td>MİNOSET</td>
+                                <td>AĞRI KESİCİ</td>
+                                <td>500mg</td>
+                                <td>KAS AĞRISI</td>
+                                <td>PARASETAMOL</td>
+                                <td>60₺</td>
+                            </tr>
+                            <tr>
+                                <td>TYLOL</td>
+                                <td>AĞRI KESİCİ</td>
+                                <td>500mg</td>
+                                <td>BAŞ AĞRISI</td>
+                                <td>PARASETAMOL</td>
+                                <td>40₺</td>
+                            </tr>
+                            
+                            <tr>
+                                <td>NUROFEN</td>
+                                <td>AĞRI KESİCİ</td>
+                                <td>200mg</td>
+                                <td>BAŞ AĞRISI</td>
+                                <td>IBUPROFEN</td>
+                                <td>160₺</td>
+                            </tr>
+                            <tr>
+                                <td>DOLVEN</td>
+                                <td>AĞRI KESİCİ</td>
+                                <td>400mg</td>
+                                <td>BAŞ AĞRISI</td>
+                                <td>IBUPROFEN</td>
+                                <td>70₺</td>
+                            </tr>
+                            <tr>
+                                <td>ADVIL</td>
+                                <td>AĞRI KESİCİ</td>
+                                <td>200mg</td>
+                                <td>DİŞ AĞRISI</td>
+                                <td>IBUPROFEN</td>
+                                <td>140₺</td>
+                            </tr>
+                            <tr>
+                                <td>ARVELES</td>
+                                <td>AĞRI KESİCİ</td>
+                                <td>75mg</td>
+                                <td>KAS AĞRISI</td>
+                                <td>NSAİİ</td>
+                                <td>90₺</td>
+                            </tr>
+                            <tr>
+                                <td>MAJEZİK</td>
+                                <td>AĞRI KESİCİ</td>
+                                <td>100mg</td>
+                                <td>KAS AĞRISI</td>
+                                <td>NSAİİ</td>
+                                <td>150₺</td>
+                            </tr>
+                            <tr>
+                                <td>VOLTAREN EMULGEL</td>
+                                <td>AĞRI KESİCİ KREM</td>
+                                <td>2-4g</td>
+                                <td>KAS AĞRISI</td>
+                                <td>NSAİİ</td>
+                                <td>115₺</td>
+                            </tr>
+                            <tr>
+                                <td>THERMOFLEX</td>
+                                <td>AĞRI KESİCİ KREM</td>
+                                <td>3-5g</td>
+                                <td>KEMİK AĞRISI</td>
+                                <td>NSAİİ</td>
+                                <td>120₺</td>
+                            </tr>
+                            <tr>
+                                <td>AFERİN FORTE</td>
+                                <td>SOĞUK ALGINLIĞI</td>
+                                <td>250mg</td>
+                                <td>BURUN TIKANIKLIĞI</td>
+                                <td>PARASETAMOL</td>
+                                <td>115₺</td>
+                            </tr>
+                            <tr>
+                                <td>IBUCOLD C</td>
+                                <td>SOĞUK ALGINLIĞI</td>
+                                <td>200mg</td>
+                                <td>BURUN TIKANIKLIĞI</td>
+                                <td>IBUPROFEN</td>
+                                <td>100₺</td>
+                            </tr>
+                            <tr>
+                                <td>NUROFEN COLD & FLU</td>
+                                <td>SOĞUK ALGINLIĞI</td>
+                                <td>230g</td> <td>BURUN TIKANIKLIĞI</td>
+                                <td>IBUPROFEN</td>
+                                <td>100₺</td>
+                            </tr>
+                            <tr>
+                                <td>CALPOL</td>
+                                <td>ATEŞ DÜŞÜRÜCÜ ŞURUP</td>
+                                <td>3-5g</td>
+                                <td>ATEŞ</td>
+                                <td>PARASETAMOL</td>
+                                <td>90₺</td>
+                            </tr>
+                            <tr>
+                                <td>AFERİN PEDİATRİK</td>
+                                <td>ATEŞ DÜŞÜRÜCÜ ŞURUP</td>
+                                <td>3-5g</td>
+                                <td>ATEŞ</td>
+                                <td>PARASETAMOL</td>
+                                <td>80₺</td>
+                            </tr>
+                            <tr>
+                                <td>ASTRASEPT PASTİL</td>
+                                <td>BOĞAZ AĞRISI PASTİL</td>
+                                <td>10mg</td>
+                                <td>BOĞAZ AĞRISI</td>
+                                <td>PROPOLİS</td>
+                                <td>70₺</td>
+                            </tr>
+                            <tr>
+                                <td>TANTUM VERDE </td>
+                                <td>BOĞAZ AĞRISI SPREY</td>
+                                <td>2 FIS</td>
+                                <td>BOĞAZ AĞRISI</td>
+                                <td>PROPOLİS</td>
+                                <td>80₺</td>
+                            </tr>
+                            <tr>
+                                <td>AMOKSİSİLİN</td>
+                                <td>SOLUNUM ENFEKSİYONU</td>
+                                <td>75mg</td>
+                                <td>SOLUNUM</td>
+                                <td>PENİSİLİN</td>
+                                <td>200₺</td>
+                            </tr>
+                            <tr>
+                                <td>SEFİKSİM</td>
+                                <td>SOLUNUM ENFEKSİYONU</td>
+                                <td>75mg</td>
+                                <td>SOLUNUM</td>
+                                <td>SEFALOSPORİNLER</td>
+                                <td>250₺</td>
+                            </tr>
+                            <tr>
+                                <td>AZİTROMİSİN</td>
+                                <td>DERİ ENFEKSİYONU</td>
+                                <td>70mg</td>
+                                <td>DERİ</td>
+                                <td>MAKROLİD</td>
+                                <td>250₺</td>
+                            </tr>
+                            <tr>
+                                <td>BİYODERM</td>
+                                <td>SİVİLCE KREMİ</td>
+                                <td>7-9g</td>
+                                <td>YÜZ</td>
+                                <td>BENZOİL PEROKSİT</td>
+                                <td>300₺</td>
+                            </tr>
+                            <tr>
+                                <td>ACNECİNAMİDE</td>
+                                <td>SİVİLCE KREMİ</td>
+                                <td>7-9g</td>
+                                <td>SIRT</td>
+                                <td>BENZOİL PEROKSİT</td>
+                                <td>185₺</td>
+                            </tr>
+                            <tr>
+                                <td>DİFFERİN ADAPALENE</td>
+                                <td>SİVİLCE KREMİ</td>
+                                <td>7-9g</td>
+                                <td>YÜZ</td>
+                                <td>ADAPALENE</td>
+                                <td>300₺</td>
+                            </tr>
+                            <tr>
+                                <td>MİNOSİKLİN</td>
+                                <td>SİVİLCE</td>
+                                <td>40mg</td>
+                                <td>YÜZ</td>
+                                <td>ANTİBİYOTİK</td>
+                                <td>250₺</td>
+                            </tr>
+                            <tr>
+                                <td>DOKSİSİKLİN</td>
+                                <td>SİVİLCE</td>
+                                <td>40mg</td>
+                                <td>YÜZ</td>
+                                <td>ANTİBİYOTİK</td>
+                                <td>250₺</td>
+                            </tr>
+                            <tr>
+                                <td>CİPİNTU</td>
+                                <td>KEMOTERAPİ</td>
+                                <td>25mg</td>
+                                <td>YUMURTALIK</td>
+                                <td>SİSPLATİN</td>
+                                <td>500₺</td>
+                            </tr>
+                            <tr>
+                                <td>KEMOPLAT</td>
+                                <td>KEMOTERAPİ</td>
+                                <td>10mg</td>
+                                <td>KARACİĞER</td>
+                                <td>SİSPLATİN</td>
+                                <td>150₺</td>
+                            </tr>
+                            <tr>
+                                <td>PLATOSİN</td>
+                                <td>KEMOTERAPİ</td>
+                                <td>15mg</td>
+                                <td>AKCİĞER</td>
+                                <td>SİSPLATİN</td>
+                             <td>30₺</td>
+                            </tr>
+                            <tr>
+                                <td>CARBOPLATİN EBEWE</td>
+                                <td>KEMOTERAPİ</td>
+                                <td>150mg</td>
+                                <td>TESTİS</td>
+                                <td>KARBOPLATİN</td>
+                                <td>500₺</td>
+                            </tr>
+                            <tr>
+                                <td>CARBOPLATİN TEVA</td>
+                                <td>KEMOTERAPİ</td>
+                                <td>150mg</td>
+                                <td>TESTİS</td>
+                                <td>KARBOPLATİN</td>
+                                <td>500₺</td>                                
+                            </tr>
+                            <tr>
+                                <td>CARBOPLATİN DBL</td>
+                                <td>KEMOTERAPİ</td>
+                                <td>150mg</td>
+                                <td>BAŞ VE BOYUN</td>
+                                <td>KARBOPLATİN</td>
+                                <td>500₺</td>
+                            </tr>
+                            <tr>
+                                <td>ENDOXSAN DRAJE</td>
+                                <td>KEMOTERAPİ</td>
+                                <td>50mg</td>
+                                <td>KEMİK</td>
+                                <td>ENDOXSAN</td>
+                                <td>750₺</td>
+                            </tr>
+                            <tr>
+                                <td>SYKLOFOSFAMİD FLAKON </td>
+                                <td>KEMOTERAPİ</td>
+                                <td>1g</td>
+                                <td>AKCİĞER</td>
+                                <td>ENDOXSAN</td>
+                                <td>150₺</td>
+                            </tr>
+                            <tr>
+                                <td>CİPRAM</td>
+                                <td>PSİKİYATRİ</td>
+                                <td>40mg</td>
+                                <td>ANKSİYETE</td>
+                                <td>SİTALOPRAM</td>
+                                <td>180₺</td>
+                            </tr>
+                            <tr>
+                                <td>CİTOL</td>
+                                <td>PSİKİYATRİ</td>
+                                <td>50mg</td>
+                                <td>ANKSİYETE</td>
+                                <td>SİTALPRAM</td>
+                                <td>200₺</td>
+                            </tr>
+                            <tr>
+                                <td>CİPRALEX</td>
+                                <td>PSİKİYATRİ</td>
+                                <td>50mg</td>
+                                <td>RUH SAĞLIĞI</td>
+                                <td>ESSİTALOPRAM</td>
+                                <td>200₺</td>
+                            </tr>
+                            <tr>
+                                <td>FLUOKSETİN</td>
+                                <td>PSİKİYATRİ</td>
+                                <td>60mg</td>
+                                <td>RUH SAĞLIĞI</td>
+                                <td>FLUOKSETİN</td>
+                                <td>250₺</td>
+                            </tr>
+                            <tr>
+                                <td>SERTRALİN</td>
+                                <td>PSİKİYATRİ</td>
+                                <td>50mg</td>
+                                <td>ANKSİYETE</td>
+                                <td>SERTRALİN</td>
+                                <td>300₺</td>
+                            </tr>
+                            <tr>
+                                <td>SEROXAT</td>
+                                <td>PSİKİYATRİ</td>
+                                <td>60mg</td>
+                                <td>ANKSİYETE</td>
+                                <td>PAROKSETİN</td>
+                                <td>200₺</td>
+                            </tr>
+                            <tr>
+                                <td>CLARİTİN</td>
+                                <td>ALERJİ</td>
+                                <td>100mg</td>
+                                <td>GÜNEŞ ALERJİSİ</td>
+                                <td>LORATADİN</td>
+                                <td>150₺</td>
+                            </tr>
+                            <tr>
+                                <td>ZYRTEC</td>
+                                <td>ALERJİ</td>
+                                <td>100mg</td>
+                                <td>GÜNEŞ ALERJİSİ</td>
+                                <td>SETİRİZİN</td>
+                                <td>200₺</td>
+                            </tr>
+                            <tr>
+                                <td>AERIUS</td>
+                                <td>ALERJİ</td>
+                                <td>100mg</td>
+                                <td>TOZ ALERJİSİ</td>
+                                <td>DESLORATADIN</td>
+                                <td>150₺</td>
+                            </tr>
+                            <tr>
+                                <td>TELFAST</td>
+                                <td>ALERJİ</td>
+                                <td>100mg</td>
+                                <td>TOZ ALERJİSİ</td>
+                                <td>FEKSOFENADİN</td>
+                                <td>150₺</td>
+                            </tr>
+                            <tr>
+                                <td>LEVOKAST</td>
+                                <td>ALERJİ</td>
+                                <td>100mg</td>
+                                <td>TOZ ALERJİSİ</td>
+                                <td>LEVMONT</td>
+                                <td>120₺</td>
+                            </tr>
+                            <tr>
+                                <td>RENİTEC</td>
+                                <td>TANSİYON</td>
+                                <td>50mg</td>
+                                <td>YÜKSEK TANSİYON</td>
+                                <td>ENALAPRIL</td>
+                                <td>150₺</td>
+                            </tr>
+                            <tr>
+                                <td>DİOVAN</td>
+                                <td>TANSİYON</td>
+                                <td>70mg</td>
+                                <td>YÜKSEK TANSİYON</td>
+                                <td>VALSARTAN</td>
+                                <td>200₺</td>
+                            </tr>
+                            <tr>
+                                <td>CORASPIN</td>
+                                <td>TANSİYON</td>
+                                <td>80mg</td>
+                                <td>KAN SULANDIRICI</td>
+                                <td>ASPIRIN</td>
+                                <td>150₺</td>
+                            </tr>
+                            <tr>
+                                <td>ECOPIRIN</td>
+                                <td>TANSİYON</td>
+                                <td>80mg</td>
+                                <td>KAN SULANDIRICI</td>
+                                <td>ASPIRIN</td>
+                                <td>120₺</td>
+                            </tr>
+                            <tr>
+                                <td>LİPİTOR</td>
+                                <td>TANSİYON</td>
+                                <td>80mg</td>
+                                <td>KOLESTEROL</td>
+                                <td>ATORVASTATİN</td>
+                                <td>140₺</td>
+                            </tr>
+                            <tr>
+                                <td>CRESTOR</td>
+                                <td>TANSİYON</td>
+                                <td>80mg</td>
+                                <td>KOLESTEROL</td>
+                                <td>ROSUVASTATIN</td>
+                                <td>150₺</td>
+                            </tr>
+                            <tr>
+                                <td>PROCORALAN</td>
+                                <td>TANSİYON</td>
+                                <td>80mg</td>
+                                <td>KALP YETMEZLİĞİ</td>
+                                <td>IVABRADIN</td>
+                                <td>180₺</td>
+                            </tr>
+                            <tr>
+                                <td>ALDACTONE</td>
+                                <td>TANSİYON</td>
+                                <td>90mg</td>
+                                <td>KALP YETMEZLİĞİ</td>
+                                <td>SPIRONOLAKTON</td>
+                                <td>200₺</td>
+                            </tr>
+                            <tr>
+                                <td>HUMULİN</td>
+                                <td>DİYABET</td>
+                                <td>70mg</td>
+                                <td>TİP 1</td>
+                                <td>İNSÜLİN</td>
+                                <td>400₺</td>
+                            </tr>
+                            <tr>
+                                <td>NOVORAPİD</td>
+                                <td>DİYABET</td>
+                                <td>80mg</td>
+                                <td>TİP 1</td>
+                                <td>İNSÜLİN</td>
+                                <td>300₺</td>
+                            </tr>
+                            <tr>
+                                <td>GLIFOR</td>
+                                <td>DİYABET</td>
+                                <td>80mg</td>
+                                <td>TİP 2</td>
+                                <td>METFORMİN</td>
+                                <td>300₺</td>
+                            </tr>
+                            <tr>
+                                <td>GLUFORMIN</td>
+                                <td>DİYABET</td>
+                                <td>100mg</td>
+                                <td>TİP 2</td>
+                                <td>METFORMİN</td>
+                                <td>350₺</td>
+                            </tr>
+                            <tr>
+                                <td>VENTOLIN</td>
+                                <td>ASTIM ve KOAH</td>
+                                <td>100mg</td>
+                                <td>HAVA YOLU</td>
+                                <td>SALBUTAMOL</td>
+                                <td>250₺</td>
+                            </tr> 
+                            <tr>
+                                <td>NEXİUM</td>
+                                <td>PPI</td>
+                                <td>30mg</td>
+                                <td>REFLÜ,ÜLSER</td>
+                                <td>ESOMEPRAZOL</td>
+                                <td>220₺</td> 
+                            <tr>
+                                <td>GAVİSCON ŞURUP</td>
+                                <td>ANTİASİT</td>
+                                <td>10g</td>
+                                <td>MİDE YANMASI,REFLÜ</td>
+                                <td>ALJİNİK ASİT</td>
+                                <td>90₺</td>
+                            </tr>
+                            <tr>
+                                <td>TALCID</td>
+                                <td>ANTİASİT</td>
+                                <td>500mg</td>
+                                <td>ASİT NÖTRLEME</td>
+                                <td>HYDROTALCITE</td>
+                                <td>70₺</td>
+                            </tr>
+                            <tr>
+                                <td>ULCURAN</td>
+                                <td>MUKOZA KORUYUCU</td>
+                                <td>500mg</td>
+                                <td>MİDE ÜLSERİ</td>
+                                <td>SUKRALFAT</td>
+                                <td>90₺</td>
+                            </tr>        
+                    </tbody>
+                    <tfoot>
+                        <tr class="bg-light">
+                            <th>İlaç Adı</th>
+                            <th>Türü</th>
+                            <th>Doz</th>
+                            <th>Etkili Bölge</th>
+                            <th>İçerik Türü</th>
+                            <th>Fiyat</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- Grafikler Wrapper -->
+<div class="grafik-wrapper">
+  <div id="chart1" class="chart-container"></div>
+  <div id="chart3" class="chart-container"></div>
+</div>
+
+   <!-- DataTable Script -->
+<script>
+    $(document).ready(function () {
+
+        $('#table1').DataTable({
+            language: {
+                url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/tr.json',
+            },
+            pageLength: 10,
+            lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "Tümü"]],
+            order: [[0, 'asc']],
+            responsive: true,
+            stateSave: true, // EKLENDİ: Kullanıcının ayarlarını saklar
+            columnDefs: [
+                {
+                    targets: [2, 5], // Doz ve Fiyat sütunları
+                    className: 'text-center'
+                }
+            ],
+            dom: '<"row"<"col-sm-6"l><"col-sm-6"f>>' +
+                 '<"row"<"col-sm-12"tr>>' +
+                 '<"row"<"col-sm-5"i><"col-sm-7"p>>',
+            initComplete: function () {
+                // Sütun başlıklarını özelleştir
+                this.api().columns().every(function () {
+                    var column = this;
+                    var title = $(column.header()).text();
+                    $(column.header()).html('<span class="text-dark">' + title + '</span>');
+                });
+            }
+        });
+    });
+</script>
+
+    <!--grafik 1-->
+    <script>
+  var chart1 = echarts.init(document.getElementById('chart1'));
+  chart1.setOption({
+    title: { text: 'İlaç Grupları Dağılımı', left: 'center' },
+    tooltip: { trigger: 'item' },
+    legend: { bottom: '0' },
+    series: [{
+      name: 'İlaç Grubu',
+      type: 'pie',
+      radius: '60%',
+      data: [
+        { value: 30, name: 'Antibiyotik' },
+        { value: 25, name: 'Ağrı Kesici' },
+        { value: 20, name: 'Kemoteropi' },
+        { value: 25, name: 'Diğer' }
+      ]
+    }]
+  });
+</script>
+<!--grafik2-->
+<script>
+  var chart3 = echarts.init(document.getElementById('chart3'));
+  chart3.setOption({
+    title: { text: 'İçerik Türüne Göre Ortalama İlaç Fiyatları', left: 'center' },
+    tooltip: { trigger: 'axis' },
+    xAxis: { 
+      type: 'category', 
+      data: ['IBUPROFEN', 'NSAII', 'PARASETAMOL', 'KARBOPLATİN'] 
+    },
+    yAxis: { type: 'value' },
+    series: [{
+      data: [120, 110, 100, 500],
+      type: 'bar'
+    }]
+  });
+</script>
+<script>
+  $(document).ready(function () {
+    $('#table1').DataTable();
+  });
+</script>
+</body>
+
+</html>

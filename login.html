@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Sayfa karakter seti UTF-8 olarak ayarlandı -->
+    <meta charset="utf-8">
+    <!-- Sayfanın mobil ve responsive cihazlarda doğru ölçeklenmesi için viewport ayarı -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Font Awesome ikon kütüphanesinin yüklenmesi -->
+    <script src="https://kit.fontawesome.com/676eaf438a.js" crossorigin="anonymous"></script>
+    <!-- jQuery kütüphanesinin yüklenmesi, JavaScript işlemlerini kolaylaştırmak için -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js" crossorigin="anonymous"></script>
+    <!-- Bootstrap 5 CSS dosyasının yüklenmesi, sayfa stil ve grid sistemi için -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Projeye ait özel CSS dosyasının eklenmesi -->
+    <link rel="stylesheet" href="./style.css">
+    <!-- Sayfa başlığı -->
+    <title>İlaçBilgiNet</title>
+</head>
+
+<body>
+    <!-- Yüklenme animasyonu ve kullanıcıya geri bildirim için kullanılan overlay -->
+    <div class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Giriş yapılıyor...</div>
+        <div class="progress-bar-container">
+            <div class="progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- Sayfa içeriği için container ve Bootstrap grid sistemi -->
+    <div class="container-fluid px-0 mx-0 main_section">
+        <div class="container maincontainer">
+            <div class="authentication_section px-4 py-5">
+                <div class="info_section">
+                    <!-- Sayfa karşılama başlığı ve açıklaması -->
+                    <h3 class="title mb-3">Sitemize Hoşgeldiniz</h3>
+                    <p class="desc mb-4">
+                        Güncel, güvenilir ve detaylı ilaç bilgilerini parmaklarınızın ucuna getiriyoruz.
+                        Yan etkilerden doz bilgilerine, etken maddelerden kullanım önerilerine kadar aradığınız her şey burada!
+                    </p>
+                    <!-- Sosyal medya ikonları (Font Awesome ile) -->
+                    <div class="social_account_section">
+                        <a href="#"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/abdullah-orhan-427909294/"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Kayıt ve giriş formu bölümü -->
+                <div class="form_section p-4">
+                    <!-- Tab butonları (Bootstrap nav-pills) -->
+                    <div class="toggle_button p-2 mb-4">
+                        <ul class="nav nav-pills" id="pills-tab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="btn nav-link active" id="pills-signup-tab" data-bs-toggle="pill" data-bs-target="#pills-signup" type="button" role="tab" aria-controls="pills-signup" aria-selected="true">Kayıt ol</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="btn nav-link" id="pills-signin-tab" data-bs-toggle="pill" data-bs-target="#pills-signin" type="button" role="tab" aria-controls="pills-signin" aria-selected="false">Giriş yap</button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Tab içerikleri -->
+                    <div class="tab-content">
+                        <!-- Kayıt ol formu -->
+                        <div class="tab-pane fade show active" id="pills-signup" role="tabpanel" aria-labelledby="pills-signup-tab">
+                            <h5 class="authentication_title secondary mb-3">Kayıt ol</h5>
+                            <form id="register" method="post">
+                                <!-- Ad Soyad girişi -->
+                                <div class="mb-3">
+                                    <div class="prefix_icon_input_section px-3">
+                                        <i class="fa-solid fa-user tertiary"></i>
+                                        <input type="text" class="form-control" placeholder="ad/soyadınızı girin " required>
+                                    </div>
+                                </div>
+                                <!-- Telefon numarası girişi -->
+                                <div class="mb-3">
+                                    <div class="prefix_icon_input_section px-3">
+                                        <i class="fa-solid fa-phone tertiary"></i>
+                                        <input type="text" class="form-control" placeholder="Telefon numarasını girin" required>
+                                    </div>
+                                </div>
+                                <!-- E-posta girişi -->
+                                <div class="mb-3">
+                                    <div class="prefix_icon_input_section px-3">
+                                        <i class="fa-solid fa-envelope tertiary"></i>
+                                        <input type="email" class="form-control" placeholder="E-postanızı girin" required>
+                                    </div>
+                                </div>
+                                <!-- Şifre girişi ve görünürlük toggle butonu -->
+                                <div class="mb-3">
+                                    <div class="prefix_icon_input_section px-3 mb-1">
+                                        <i class="fa-solid fa-lock tertiary"></i>
+                                        <input type="password" class="form-control" id="password" placeholder="şifrenizi girinniz" required>
+                                        <i class="fa-solid fa-eye tertiary visibility" toggle="#password"></i>
+                                    </div>
+                                    <!-- Şifre gereksinimleri açıklaması -->
+                                    <small class="d-block message_box">Şifrenizde en az bir adet özel karakter ve büyük harfli rakam bulunmalıdır.</small>
+                                </div>
+                                <!-- Şifre tekrar girişi -->
+                                <div class="mb-3">
+                                    <div class="prefix_icon_input_section px-3 mb-1">
+                                        <i class="fa-solid fa-lock tertiary"></i>
+                                        <input type="password" class="form-control" id="confirmPassword" placeholder="Şifreyi tekrar girin..." required>
+                                        <i class="fa-solid fa-eye tertiary visibility" toggle="#confirmPassword"></i>
+                                    </div>
+                                </div>
+                                <!-- Kullanım şartları checkbox -->
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input" type="checkbox" id="termsAndConditions" required>
+                                    <label class="form-check-label secondary" for="termsAndConditions">Şartlarınızı ve koşullarınızı kabul ediyorum.</label>
+                                </div>
+                                <!-- Kayıt ol butonu -->
+                                <button type="submit" class="btn submit_btn w-100 mb-4">Kayıt Ol</button>
+                            </form>
+                        </div>
+
+                        <!-- Giriş yap formu -->
+                        <div class="tab-pane fade" id="pills-signin" role="tabpanel" aria-labelledby="pills-signin-tab">
+                            <h5 class="authentication_title secondary mb-3">Giriş yap</h5>
+                            <form id="register2" method="post">
+                                <!-- E-posta girişi -->
+                                <div class="mb-4">
+                                    <div class="prefix_icon_input_section px-3 mb-1">
+                                        <i class="fa-solid fa-envelope tertiary"></i>
+                                        <input type="email" class="form-control" placeholder="E-postanızı girin" required>
+                                    </div>
+                                </div>
+                                <!-- Şifre girişi ve görünürlük toggle butonu -->
+                                <div class="mb-4">
+                                    <div class="prefix_icon_input_section px-3 mb-1">
+                                        <i class="fa-solid fa-lock tertiary"></i>
+                                        <input type="password" class="form-control" id="password2" placeholder="şifrenizi gir" required>
+                                        <i class="fa-solid fa-eye tertiary visibility" toggle="#password2"></i>
+                                    </div>
+                                </div>
+                                <!-- Beni hatırla ve şifremi unuttum bölümü -->
+                                <div class="remember_forgot_password_section mb-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="rememberMe">
+                                        <label class="form-check-label secondary" for="rememberMe">Beni hatırla</label>
+                                    </div>
+                                    <div class="forgot_section">
+                                        <a href="login.html" class="forgot_password_btn">Şifremi unuttum?</a>
+                                    </div>
+                                </div>
+                                <!-- Giriş yap butonu -->
+                                <button type="submit" class="btn submit_btn w-100 mb-4">Giriş yap</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap'in JavaScript bundle dosyası, sayfa etkileşimleri için -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SweetAlert2 kütüphanesi, güzel alert ve popuplar için -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Sayfa içi JavaScript kodları -->
+    <script>
+        // Şifre görünürlüğü değiştirme (göz ikonuna tıklayınca)
+        $(".visibility").click(function () {
+            $(this).toggleClass("fa-eye fa-eye-slash");
+            var input = $($(this).attr("toggle"));
+            if (input.attr("type") == "password") {
+                input.attr("type", "text");
+            } else {
+                input.attr("type", "password");
+            }
+        });
+
+        // Kayıt sonrası giriş tabına geçiş fonksiyonu
+        function switchToLogin() {
+            var loginTab = new bootstrap.Tab(document.querySelector('#pills-signin-tab'));
+            loginTab.show();
+        }
+
+        // Kayıt formu gönderildiğinde validasyon ve SweetAlert gösterimi
+        document.getElementById("register").addEventListener("submit", function (event) {
+            event.preventDefault();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const terms = document.getElementById("termsAndConditions").checked;
+
+            if (password !== confirmPassword) {
+                Swal.fire({ title: "Şifreler uyuşmuyor!", icon: "error", confirmButtonText: "Tamam" });
+                return;
+            }
+
+            if (!terms) {
+                Swal.fire({ title: "Hata!", text: "Lütfen kullanım şartlarını kabul edin.", icon: "error", confirmButtonText: "Tamam" });
+                return;
+            }
+
+            Swal.fire({
+                title: "Kayıt olmak istediğinizden emin misiniz?",
+                showDenyButton: true,
+                confirmButtonText: "Evet",
+                denyButtonText: `Hayır`
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({ title: "Kayıt Başarılı!", text: "Giriş sayfasına yönlendiriliyorsunuz...", icon: "success", timer: 1500, showConfirmButton: false }).then(() => {
+                        switchToLogin();
+                    });
+                } else if (result.isDenied) {
+                    Swal.fire("Değişiklikler kaydedilmedi", "", "info");
+                }
+            });
+        });
+
+        // Giriş formu gönderildiğinde onay ve yüklenme animasyonu
+        document.getElementById("register2").addEventListener("submit", function (event) {
+            event.preventDefault();
+            Swal.fire({
+                title: "Giriş yapmak istediğinizden emin misiniz?",
+                showDenyButton: true,
+                confirmButtonText: "Evet",
+                denyButtonText: `Hayır`
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const loadingOverlay = document.querySelector('.loading-overlay');
+                    const progressBar = document.querySelector('.progress-bar');
+                    loadingOverlay.style.display = 'flex';
+
+                    let progress = 0;
+                    const interval = setInterval(() => {
+                        progress += 5;
+                        progressBar.style.width = progress + '%';
+                        if (progress >= 100) {
+                            clearInterval(interval);
+                            setTimeout(() => {
+                                Swal.fire({ title: "Giriş Başarılı!", text: "Anasayfaya yönlendiriliyorsunuz...", icon: "success", timer: 1500, showConfirmButton: false }).then(() => {
+                                    window.location.href = "anasayfa.html";
+                                });
+                            }, 500);
+                        }
+                    }, 50);
+                } else if (result.isDenied) {
+                    Swal.fire("Giriş iptal edildi", "", "info");
+                }
+            });
+        });
+
+        // Sayfa yüklendiğinde karşılama mesajı gösterilir
+        window.addEventListener("load", function () {
+            Swal.fire({ title: "Hoş Geldiniz", text: "Giriş yapmak için formu doldurunuz", icon: "info", timer: 2000, showConfirmButton: false });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <!-- Temel meta etiketleri - Karakter seti ve mobil uyumluluk -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Harici kütüphaneler - İkonlar, jQuery ve Bootstrap -->
+  <script src="https://kit.fontawesome.com/676eaf438a.js" crossorigin="anonymous"></script>
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js" crossorigin="anonymous"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- ECharts Kütüphanesi - Grafik oluşturma -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+
+  <title>İlaçBilgiNet - Anasayfa</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .chart {
+      width: 100%;
+      height: 400px;
+      margin-bottom: 30px;
+    }
+  </style>
+
+  
+</head>
+
+<body>
+  <!-- Logo Bar - Sabit üst menü ve site başlığı -->
+  <div class="top-navbar">
+    <a href="anasayfa.html">
+      <img src="./img/images.png" alt="Logo" />
+    </a>
+    <div class="site-title">İlaçBilgiNet - Güvenilir Sağlık Haberleri</div>
+  </div>
+
+  <!-- Sidebar - Ana navigasyon menüsü -->
+  <div class="sidebar">
+    <a href="anasayfa.html"><i class="fas fa-home me-2"></i> Anasayfa</a>
+    <a href="login.html"><i class="fas fa-user me-2"></i> Giriş/Kayıt</a>
+    <a href="KULLANIM_KILAVUZU.HTML"><i class="fas fa-book me-2"></i> Kullanım Kılavuzu</a>
+    <a href="ÜRÜNLERİMİZ.html"><i class="fas fa-box me-2"></i> Ürünlerimiz</a>
+    <a href="login.html" class="logout-button">
+      <i class="fas fa-sign-out-alt me-2"></i> Çıkış Yap
+    </a>
+  </div>
+
+  <!-- Sidebar-Body Boşluğu - Üst menü ile içerik arasındaki boşluk -->
+  <div class="sidebar-top-gap"></div>
+
+  <!-- Ana İçerik - Tüm sayfa içeriğini kapsayan alan -->
+  <div class="main-content">
+    <!-- Haber Slider - Otomatik geçişli haber slaytları -->
+    <div class="news-carousel">
+      <button class="carousel-nav left"><i class="fas fa-chevron-left"></i></button>
+      <button class="carousel-nav right"><i class="fas fa-chevron-right"></i></button>
+
+      <!-- Haber Slaytları - Her bir haber için ayrı slayt -->
+      <div class="news-slide active">
+        <img src="img/yeni_ağrı.jpeg" alt="Haber 1" />
+        <div class="news-category">Yeni İlaç</div>
+        <div class="news-date">15 Mart 2024</div>
+        <div class="news-text">
+          <h3>Yeni Ağrı Kesici Piyasaya Çıktı!</h3>
+          <p>Uzmanlar etkisini konuşuyor. Daha az yan etki, daha hızlı etki...</p>
+        </div>
+      </div>
+
+      <div class="news-slide">
+        <img src="img/reçetedönüşüm.jpeg" alt="Haber 2" />
+        <div class="news-category">Dijital Sağlık</div>
+        <div class="news-date">14 Mart 2024</div>
+        <div class="news-text">
+          <h3>Reçetelerde Dijital Dönüşüm</h3>
+          <p>E-reçete sistemi ile artık her şey daha kolay ve güvenli!</p>
+        </div>
+      </div>
+
+      <div class="news-slide">
+        <img src="img/denetim.jpg" alt="Haber 3" />
+        <div class="news-category">Sağlık Politikası</div>
+        <div class="news-date">13 Mart 2024</div>
+        <div class="news-text">
+          <h3>Antibiyotik Denetimi Sıkılaşıyor</h3>
+          <p>Eczanelerde yeni denetim sistemi ile antibiyotik kullanımı kontrol altına alınıyor.</p>
+        </div>
+      </div>
+
+      <!-- Slider Göstergeleri - Alt kısımdaki nokta navigasyon -->
+      <div class="carousel-indicators">
+        <span class="indicator active"></span>
+        <span class="indicator"></span>
+        <span class="indicator"></span>
+      </div>
+    </div>
+
+    <!-- Grafikler - İstatistik ve performans grafikleri -->
+    <div class="charts-container">
+      <div class="chart-box">
+        <div id="barChart" class="chart"></div>
+        <div class="chart-description">
+          <h3>Aylık İlaç Satış Analizi</h3>
+          <p>Bu grafik, farklı ilaç kategorilerinin aylık satış adetlerini göstermektedir. Trend analizleri ve karşılaştırmalar için kullanılabilir.</p>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <div id="radarChart" class="chart"></div>
+        <div class="chart-description">
+          <h3>İlaç Performans Kriterleri</h3>
+          <p>Bu radar grafik, çeşitli ilaç kategorilerinin performans kriterlerini göstermektedir. Etkinlik, güvenlik ve kullanım kolaylığı gibi faktörler değerlendirilmektedir.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bilgi Kartları - Önemli sağlık bilgileri -->
+    <div class="info-cards">
+      <div class="info-card">
+        <i class="fas fa-pills"></i>
+        <h4>Ağrı Kesiciler</h4>
+        <p>En sık kullanılan ilaçlar arasında yer alır. Doğru kullanım için mutlaka prospektüsü okuyunuz.</p>
+      </div>
+      
+      <div class="info-card">
+        <i class="fas fa-notes-medical"></i>
+        <h4>Reçete Bilgisi</h4>
+        <p>Doktorunuzun size yazdığı ilaçları e-nabız üzerinden takip edebilirsiniz.</p>
+      </div>
+      
+      <div class="info-card">
+        <i class="fas fa-shield-virus"></i>
+        <h4>Aşı Takibi</h4>
+        <p>Çocuklar ve yetişkinler için aşı takvimini düzenli olarak kontrol ediniz.</p>
+      </div>
+      
+      <div class="info-card">
+        <i class="fas fa-heartbeat"></i>
+        <h4>Kalp Sağlığı</h4>
+        <p>Düzenli ilaç kullanımı kalp hastalıklarında önemli rol oynar. Dozları aksatmayınız.</p>
+      </div>
+    </div>
+
+    <!-- Tavsiye Bölümü - Sağ taraftaki öneriler -->
+    <button id="toggleAdvice" class="advice-toggle-btn">Tavsiyeleri Göster</button>
+    <div id="adviceBox" class="advice-box hidden">
+      <h3>Tavsiye Köşesi</h3>
+      <ul>
+        <li>Bol su için 💧</li>
+        <li>İlaçları zamanında alın ⏰</li>
+        <li>Doktor kontrollerini ihmal etmeyin 🩺</li>
+      </ul>
+    </div>
+
+    <!-- İletişim Formu - Kullanıcı geri bildirimi -->
+    <div class="contact-section">
+      <h2 style="color:#2c3e50; margin-bottom: 20px; font-weight:700; text-align:center;">İletişime Geçin</h2>
+      <form id="contactForm" style="width:100%; background: linear-gradient(135deg, #6a11cb, #2575fc); padding: 30px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.25); color: white;">
+        <div class="mb-3">
+          <input type="text" class="form-control" placeholder="İsim Soyisim" name="fullname" required
+            style="border:none; border-radius:8px; padding:12px; font-size:1.1rem;">
+        </div>
+        <div class="mb-3">
+          <input type="email" class="form-control" placeholder="E-posta Adresi" name="email" required
+            style="border:none; border-radius:8px; padding:12px; font-size:1.1rem;">
+        </div>
+        <div class="mb-3">
+          <textarea class="form-control" placeholder="Mesajınız" name="message" rows="5" required
+            style="border:none; border-radius:8px; padding:12px; font-size:1.1rem; resize:none;"></textarea>
+        </div>
+        <button type="submit" class="btn btn-light fw-bold" style="width:100%; font-size:1.2rem; border-radius:8px; color:#2575fc;">
+          Gönder
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript - Carousel ve grafik fonksiyonları -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      let currentSlide = 0;
+      const slides = document.querySelectorAll('.news-slide');
+      const indicators = document.querySelectorAll('.indicator');
+      let autoSlideInterval;
+
+      function showSlide(index) {
+        slides.forEach((slide) => slide.classList.remove('active'));
+        indicators.forEach((indicator) => indicator.classList.remove('active'));
+        
+        slides[index].classList.add('active');
+        indicators[index].classList.add('active');
+      }
+
+      function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+      }
+
+      function previousSlide() {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+      }
+
+      function startAutoSlide() {
+        autoSlideInterval = setInterval(nextSlide, 5000); // 5 saniyede bir otomatik geçiş
+      }
+
+      function stopAutoSlide() {
+        clearInterval(autoSlideInterval);
+      }
+
+      // Navigasyon butonları
+      document.querySelector('.carousel-nav.left').addEventListener('click', function() {
+        previousSlide();
+        stopAutoSlide();
+        startAutoSlide();
+      });
+
+      document.querySelector('.carousel-nav.right').addEventListener('click', function() {
+        nextSlide();
+        stopAutoSlide();
+        startAutoSlide();
+      });
+
+      // İndikatör tıklamaları
+      indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => {
+          currentSlide = index;
+          showSlide(currentSlide);
+          stopAutoSlide();
+          startAutoSlide();
+        });  
+      });
+      
+
+      // Mouse hover durumunda otomatik geçişi durdur
+      document.querySelector('.news-carousel').addEventListener('mouseenter', stopAutoSlide);
+      document.querySelector('.news-carousel').addEventListener('mouseleave', startAutoSlide);
+
+      // Otomatik geçişi başlat
+      startAutoSlide();
+    });
+
+    const toggleBtn = document.getElementById('toggleAdvice');
+    const adviceBox = document.getElementById('adviceBox');
+
+    toggleBtn.addEventListener('click', () => {
+      adviceBox.classList.toggle('hidden');
+      toggleBtn.textContent = adviceBox.classList.contains('hidden')
+        ? 'Tavsiyeleri Göster'
+        : 'Tavsiyeleri Gizle';
+    });
+  </script>
+
+  
+
+  <!-- Grafik Yapılandırması -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Bar Chart
+      var barChart = echarts.init(document.getElementById('barChart'));
+      var barOption = {
+        title: { 
+          text: 'Aylık İlaç Satışları', 
+          left: 'center' 
+        },
+        tooltip: { 
+          trigger: 'axis' 
+        },
+        xAxis: { 
+          type: 'category', 
+          data: ['Ağrı Kesici', 'Antibiyotik', 'Vitamin', 'Soğuk Algınlığı', 'Sindirim'] 
+        },
+        yAxis: { 
+          type: 'value', 
+          name: 'Satış Adedi' 
+        },
+        series: [{ 
+          data: [1200, 900, 700, 600, 400], 
+          type: 'bar',
+          itemStyle: {
+            color: '#2575fc'
+          }
+        }]
+      };
+      barChart.setOption(barOption);
+
+      // Radar Chart
+      var radarChart = echarts.init(document.getElementById('radarChart'));
+      var radarOption = {
+        title: { 
+          text: 'İlaç Performans Kriterleri',
+          left: 'center'
+        },
+        tooltip: {
+          trigger: 'item'
+        },
+        legend: {
+          data: ['Ağrı Kesiciler', 'Antibiyotikler', 'Vitaminler'],
+          bottom: 0
+        },
+        radar: {
+          indicator: [
+            { name: 'Etkinlik', max: 100 },
+            { name: 'Güvenlik', max: 100 },
+            { name: 'Yan Etki', max: 100 },
+            { name: 'Kullanım Kolaylığı', max: 100 },
+            { name: 'Maliyet', max: 100 }
+          ]
+        },
+        series: [{
+          type: 'radar',
+          data: [
+            {
+              value: [90, 85, 70, 95, 80],
+              name: 'Ağrı Kesiciler',
+              itemStyle: {
+                color: '#FF6B6B'
+              }
+            },
+            {
+              value: [85, 75, 60, 80, 70],
+              name: 'Antibiyotikler',
+              itemStyle: {
+                color: '#4ECDC4'
+              }
+            },
+            {
+              value: [75, 95, 90, 85, 85],
+              name: 'Vitaminler',
+              itemStyle: {
+                color: '#96CEB4'
+              }
+            }
+          ]
+        }]
+      };
+      radarChart.setOption(radarOption);
+
+      // Pencere boyutu değiştiğinde grafikleri yeniden boyutlandır
+      window.addEventListener('resize', function() {
+        barChart.resize();
+        radarChart.resize();
+      });
+    });
+  </script>
+</body>
+
+</html>

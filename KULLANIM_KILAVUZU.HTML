@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>İlaç Kullanım Rehberi</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/676eaf438a.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      display: flex;
+      min-height: 100vh;
+      padding-top: 60px; /* Add padding for the fixed navbar */
+    }
+
+    /* Logo bar styles */
+    .top-navbar {
+      height: 60px;
+      background-color: #fff;
+      display: flex;
+      align-items: center;
+      padding-left: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    .top-navbar img {
+      height: 40px;
+      display: block;
+    }
+
+    /* Başlık logo yanında */
+    .top-navbar .site-title {
+      color: #333;
+      font-weight: 700;
+      font-size: 24px;
+      margin-left: 15px;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .site-title {
+      font-size: 1.5rem;
+      color: #2c3e50;
+      font-weight: bold;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #343a40;
+      color: white;
+      padding-top: 20px;
+      flex-shrink: 0;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .sidebar a:hover {
+      background-color: #495057;
+    }
+
+    .main-content {
+      flex: 1;
+      background-color: #f8f9fa;
+      padding: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Logo bar -->
+  <div class="top-navbar">
+    <a href="anasayfa.html">
+      <img src="./img/images.png" alt="Logo" />
+    </a>
+    <div class="site-title">İlaçBilgiNet - Güvenilir Sağlık Haberleri</div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <a href="anasayfa.html"><i class="fas fa-home me-2"></i> Anasayfa</a>
+    <a href="login.html"><i class="fas fa-user me-2"></i> Giriş/Kayıt</a>
+    <a href="KULLANIM_KILAVUZU.HTML"><i class="fas fa-book me-2"></i> Kullanım Kılavuzu</a>
+    <a href="ÜRÜNLERİMİZ.html"><i class="fas fa-box me-2"></i> Ürünlerimiz</a>
+    <a href="login.html"><i class="fas fa-sign-out-alt me-2"></i> Çıkış Yap</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h2 class="mb-4">İlaç Kullanım Rehberi</h2>
+
+    <!-- Arama Kutusu -->
+    <input type="text" id="searchInput" onkeyup="filterCards()" placeholder="İlaç veya kategori ara..." class="form-control mb-4" />
+
+    <!-- Karboplatin -->
+    <div class="card mb-3">
+      <div class="card-header bg-danger text-white">
+        💉 Karboplatin Nasıl Kullanılır?
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>Kanser tedavisinde kullanılan kemoterapi ilacıdır.</li>
+          <li>Hastanede damar yoluyla uygulanır.</li>
+          <li>Yan etkileri arasında mide bulantısı, saç dökülmesi olabilir.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Metformin -->
+    <div class="card mb-3">
+      <div class="card-header bg-secondary text-white">
+        💊 Metformin Nasıl Kullanılır?
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>Tip 2 diyabet tedavisinde kullanılır.</li>
+          <li>Genellikle yemeklerle birlikte alınmalıdır.</li>
+          <li>İlk günlerde mide rahatsızlıkları görülebilir, düzenli kullanımda azalır.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Benzoil Peroksit -->
+    <div class="card mb-3">
+      <div class="card-header bg-info text-dark">
+        🧴 Benzoil Peroksit Nasıl Kullanılır?
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>Sivilce tedavisinde kullanılır.</li>
+          <li>Cilde ince tabaka halinde sürülmelidir.</li>
+          <li>Cildi kurutabilir, nemlendirici ile desteklenmelidir.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Parasetamol -->
+    <div class="card mb-3">
+      <div class="card-header bg-primary text-white">
+        💊 Parasetamol Nasıl Kullanılır?
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>Ateş düşürücü ve ağrı kesici olarak kullanılır.</li>
+          <li>Yetişkinlerde genellikle 4-6 saatte bir alınır.</li>
+          <li>Doz aşımında karaciğere zarar verebilir.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- İbuprofen -->
+    <div class="card mb-3">
+      <div class="card-header bg-success text-white">
+        💊 İbuprofen Nasıl Kullanılır?
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>Ağrı, iltihap ve ateş için kullanılır.</li>
+          <li>Yemekle birlikte alınması mideyi korur.</li>
+          <li>Uzun süreli kullanımda mide kanaması riski olabilir.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Önceden eklediğim yeni ilaçlar (Penisilin, Propolis, vb.) -->
+
+    <div class="card mb-3">
+      <div class="card-header bg-secondary text-white">💉 Penisilin Nasıl Kullanılır?</div>
+      <div class="card-body">
+        <ul>
+          <li>Antibiyotik olarak enfeksiyonların tedavisinde kullanılır.</li>
+          <li>Düzenli saat aralıklarıyla alınmalıdır.</li>
+          <li>Alerji riski nedeniyle dikkatli kullanılmalıdır.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-header bg-info text-dark">🍯 Propolis Nasıl Kullanılır?</div>
+      <div class="card-body">
+        <ul>
+          <li>Bağışıklık sistemini desteklemek için kullanılır.</li>
+          <li>Damla veya tablet formunda alınabilir.</li>
+          <li>Alerjik reaksiyonlara dikkat edilmelidir.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-header bg-warning text-dark">💊 Makrolid Nasıl Kullanılır?</div>
+      <div class="card-body">
+        <ul>
+          <li>Antibiyotik grubundandır, üst solunum yolu enfeksiyonlarında etkilidir.</li>
+          <li>Yemekle birlikte alınması önerilir.</li>
+          <li>Karaciğer fonksiyonları izlenmelidir.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-header bg-primary text-white">🧠 Essitalopram Nasıl Kullanılır?</div>
+      <div class="card-body">
+        <ul>
+          <li>Depresyon ve anksiyete tedavisinde kullanılır.</li>
+          <li>Düzenli kullanımda etki gösterir, aniden bırakılmamalıdır.</li>
+          <li>Yan etkiler arasında baş dönmesi ve mide bulantısı olabilir.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-header bg-danger text-white">💊 Aspirin Nasıl Kullanılır?</div>
+      <div class="card-body">
+        <ul>
+          <li>Ağrı kesici ve kan sulandırıcı olarak kullanılır.</li>
+          <li>Yemekle alınması mideyi korur.</li>
+          <li>Kanama riskine karşı dikkatli olunmalıdır.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-header bg-success text-white">💊 Levmond Nasıl Kullanılır?</div>
+      <div class="card-body">
+        <ul>
+          <li>Antidepresan olarak kullanılır.</li>
+          <li>Günlük düzenli saatlerde alınmalıdır.</li>
+          <li>Uykusuzluk veya sersemlik yapabilir.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-header bg-secondary text-white">💓 Ivabradin Nasıl Kullanılır?</div>
+      <div class="card-body">
+        <ul>
+          <li>Kalp ritmini yavaşlatmak için kullanılır.</li>
+          <li>Gözde ışık parlamaları yan etki olabilir.</li>
+          <li>Doktor kontrolü altında düzenli alınmalıdır.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-header bg-dark text-white">🫀 Atorvastatin Nasıl Kullanılır?</div>
+      <div class="card-body">
+        <ul>
+          <li>Kandaki kötü kolesterolü düşürür.</li>
+          <li>Akşam saatlerinde alınması daha etkilidir.</li>
+          <li>Karaciğer enzimleri düzenli kontrol edilmelidir.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function filterCards() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.main-content .card');
+
+      cards.forEach(card => {
+        const headerText = card.querySelector('.card-header').textContent.toLowerCase();
+        const bodyText = card.querySelector('.card-body').textContent.toLowerCase();
+
+        if (headerText.includes(input) || bodyText.includes(input)) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+
+</html>
